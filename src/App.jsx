@@ -25,7 +25,7 @@ function generateShortId() {
   return Math.random().toString(36).substring(2, 7).toUpperCase();
 }
 
-// WEB AUDIO API SYNTHESIZER FOR ZERO-DEPENDENCY PREMIUM SOUND EFFECTS
+// WEB AUDIO API SYNTHESIZER
 function playSound(type) {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -70,7 +70,7 @@ function playSound(type) {
       osc.stop(now + 0.4);
     }
   } catch (e) {
-    // Audio Context not allowed before user interaction
+    // Audio Context initial click policy
   }
 }
 
@@ -199,7 +199,7 @@ function getLegalMoves(r, c, board) {
 }
 
 function App() {
-  const [role, setRole] = useState('NONE'); // NONE, HOST, PLAYER, LOCAL
+  const [role, setRole] = useState('NONE'); 
   const [myId, setMyId] = useState('');
   const [joinId, setJoinId] = useState('');
   const [playerColor, setPlayerColor] = useState('w');
@@ -465,25 +465,25 @@ function App() {
 
   const { diff } = calcMaterialScore();
 
-  // MAIN MENU RENDERER WITH GLASSMORPHISM & NEON GLOW
+  // MAIN MENU RENDERER WITH NEO-BRUTALISM + GLASSMORPHISM FUSION
   if (role === 'NONE') {
     return (
-      <div className="app-container center hero-bg">
-        <div className="glass-card menu-card animate-fade-in">
-          <div className="badge-pill">PREMIUM CHESS SUITE</div>
-          <h1 className="logo-title text-gradient">👑 CATUR MULTIPLAYER</h1>
-          <p className="subtitle">Real-time P2P • High Precision Moves • Modern UX</p>
+      <div className="app-container center">
+        <div className="brutal-glass-card menu-card">
+          <div className="badge-pill">⚡ NEO-BRUTAL GLASS ENGINE</div>
+          <h1 className="logo-title">👑 CATUR MULTIPLAYER</h1>
+          <p className="subtitle">High Contrast • Ultra Smooth • Real-time P2P</p>
 
-          {connectionError && <div className="error-banner glow-red">{connectionError}</div>}
+          {connectionError && <div className="error-banner">{connectionError}</div>}
 
           <div className="mode-selection">
-            <button className="btn-glow btn-emerald" onClick={startLocalGame}>
+            <button className="btn-brutal btn-lime" onClick={startLocalGame}>
               <span>📱 Main 1 HP (Pass & Play)</span>
             </button>
 
             <div className="divider"><span>ATAU ONLINE MULTIPLAYER</span></div>
 
-            <button className="btn-glow btn-blue" onClick={createHost}>
+            <button className="btn-brutal btn-cyan" onClick={createHost}>
               <span>🌐 Buat Room (Host - Putih)</span>
             </button>
 
@@ -494,9 +494,9 @@ function App() {
                 value={joinId} 
                 onChange={(e) => setJoinId(e.target.value.toUpperCase())}
                 maxLength={5}
-                className="input-glow"
+                className="input-brutal"
               />
-              <button className="btn-glow btn-purple" onClick={joinAsPlayer}>
+              <button className="btn-brutal btn-pink" onClick={joinAsPlayer}>
                 <span>♚ Join Room (Hitam)</span>
               </button>
             </div>
@@ -510,20 +510,20 @@ function App() {
   const filesHeader = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
   return (
-    <div className="app-container main-game-bg">
-      {/* HEADER BILLBOARD */}
-      <header className="glass-card header-billboard">
+    <div className="app-container">
+      {/* HEADER BILLBOARD GLASS + BRUTALIST */}
+      <header className="brutal-glass-card header-billboard">
         <div className="top-bar">
           <div className="logo-section">
-            <h2 className="text-gradient">👑 CATUR MULTIPLAYER</h2>
-            <span className="mode-badge">{role === 'LOCAL' ? 'Local Pass & Play' : `Online P2P (${playerColor === 'w' ? 'Putih' : 'Hitam'})`}</span>
+            <h2>👑 CATUR MULTIPLAYER</h2>
+            <span className="mode-badge">{role === 'LOCAL' ? 'Local Mode' : `P2P Online (${playerColor === 'w' ? 'Putih' : 'Hitam'})`}</span>
           </div>
 
           <div className="controls-right">
-            <button className="btn-icon" onClick={() => setSoundEnabled(!soundEnabled)} title="Toggle Sound">
+            <button className="btn-brutal-icon" onClick={() => setSoundEnabled(!soundEnabled)} title="Toggle Sound">
               {soundEnabled ? '🔊' : '🔇'}
             </button>
-            <button className="btn-glass" onClick={() => setRole('NONE')}>⬅ Menu Utama</button>
+            <button className="btn-brutal-glass" onClick={() => setRole('NONE')}>⬅ Menu</button>
           </div>
         </div>
 
@@ -537,27 +537,27 @@ function App() {
           </div>
         )}
 
-        {/* GAME STATUS BAR */}
-        <div className="status-bar-premium">
-          <div className={`turn-badge ${turn === 'w' ? 'white-turn' : 'black-turn'} ${isMyTurn ? 'pulse-turn' : ''}`}>
+        {/* STATUS BAR NEO-BRUTALIST */}
+        <div className="status-bar-brutal">
+          <div className={`turn-badge ${turn === 'w' ? 'white-turn' : 'black-turn'}`}>
             Turn: {turn === 'w' ? '♔ Putih' : '♚ Hitam'} {isMyTurn ? '(Giliranmu)' : ''}
           </div>
 
           <div className="material-score">
-            {diff > 0 && <span className="score-lead green">+ Putih memimpin (+{diff})</span>}
-            {diff < 0 && <span className="score-lead purple">+ Hitam memimpin (+{Math.abs(diff)})</span>}
-            {diff === 0 && <span className="score-balanced">Seimbang (0)</span>}
+            {diff > 0 && <span style={{ color: '#16a34a' }}>+ Putih memimpin (+{diff})</span>}
+            {diff < 0 && <span style={{ color: '#9333ea' }}>+ Hitam memimpin (+{Math.abs(diff)})</span>}
+            {diff === 0 && <span>Seimbang (0)</span>}
           </div>
 
           {gameStatus !== 'PLAYING' && (
-            <div className="game-alert-badge glow-alert">{gameStatus}</div>
+            <div className="game-alert-badge">{gameStatus}</div>
           )}
         </div>
       </header>
 
       {/* SPASIAL: 8x8 CHESS BOARD GRID & SIDE PANELS */}
       <main className="game-layout">
-        {/* CHESS BOARD WITH GLASS FRAME */}
+        {/* CHESS BOARD WITH BRUTAL GLASS FRAME */}
         <div className="board-container">
           <div className="chess-board-frame">
             <div className="chess-board">
@@ -606,7 +606,7 @@ function App() {
 
         {/* SIDE PANEL: MOVE HISTORY & CAPTURED PIECES */}
         <aside className="side-panel">
-          <div className="glass-card panel-box">
+          <div className="brutal-glass-card panel-box">
             <h3>⚔️ Bidak Terkemuka</h3>
             <div className="captured-section">
               <div className="cap-row">
@@ -620,7 +620,7 @@ function App() {
             </div>
           </div>
 
-          <div className="glass-card panel-box history-box">
+          <div className="brutal-glass-card panel-box history-box">
             <h3>📜 Riwayat Langkah</h3>
             <div className="history-list custom-scrollbar">
               {moveHistory.length === 0 ? (
@@ -629,14 +629,14 @@ function App() {
                 moveHistory.map((m, i) => (
                   <div key={i} className="history-item">
                     <span className="move-num">{i + 1}.</span>
-                    <span className="move-text">{m}</span>
+                    <span>{m}</span>
                   </div>
                 ))
               )}
             </div>
           </div>
 
-          <button className="btn-glow btn-emerald full-width" onClick={() => {
+          <button className="btn-brutal btn-lime" onClick={() => {
             if (role === 'LOCAL' || role === 'HOST') {
               updateGameState(INITIAL_BOARD, 'w', null, [], [], []);
               if (connRef.current?.open) connRef.current.send({ type: 'RESTART' });
